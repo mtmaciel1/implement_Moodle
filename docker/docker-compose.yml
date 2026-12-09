@@ -18,14 +18,20 @@ services:
     image: postgres:15
     restart: unless-stopped
 
-    # Carrega as variáveis de ambiente a partir do .env.example
-    # TODO: Em produção, use o arquivo .env (sem valores de exemplo)
-    env_file:
-      - .env.example
+    # Credenciais vêm exclusivamente do docker/.env, por interpolação ${VAR}.
+    # O Compose resolve estas variáveis no momento da leitura do arquivo,
+    # garantindo que o Postgres e o Moodle usem a MESMA senha.
+    # TODO: Ajuste valores extras do PostgreSQL (ex.: shared_buffers) aqui
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
 
     # Healthcheck: aguarda o PostgreSQL aceitar conexões antes de liberar o Moodle
+    # O $$ impede a interpolação pelo Compose — a variável é resolvida DENTRO
+    # do contêiner, a partir do environment acima.
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -55,18 +61,16 @@ services:
     ports:
       - "8080:80"
 
-    # Carrega as variáveis de ambiente a partir do .env.example
-    env_file:
-      - .env.example
-
-    # Passa as variáveis de conexão ao banco de dados para o contêiner Moodle
+    # Credenciais vêm exclusivamente do docker/.env, por interpolação ${VAR}.
+    # user/senha/nome do banco do Moodle são derivados das MESMAS variáveis do
+    # Postgres — não existem duas senhas que "devem coincidir".
     environment:
       - MOODLE_DATABASE_TYPE=pgsql
       - MOODLE_DATABASE_HOST=${MOODLE_DATABASE_HOST}
       - MOODLE_DATABASE_PORT_NUMBER=${MOODLE_DATABASE_PORT_NUMBER}
-      - MOODLE_DATABASE_NAME=${MOODLE_DATABASE_NAME}
-      - MOODLE_DATABASE_USER=${MOODLE_DATABASE_USER}
-      - MOODLE_DATABASE_PASSWORD=${MOODLE_DATABASE_PASSWORD}
+      - MOODLE_DATABASE_NAME=${POSTGRES_DB}
+      - MOODLE_DATABASE_USER=${POSTGRES_USER}
+      - MOODLE_DATABASE_PASSWORD=${POSTGRES_PASSWORD}
       - MOODLE_USERNAME=${MOODLE_USERNAME}
       - MOODLE_PASSWORD=${MOODLE_PASSWORD}
       - MOODLE_SITE_NAME=${MOODLE_SITE_NAME}

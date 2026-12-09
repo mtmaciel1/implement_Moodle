@@ -67,8 +67,14 @@ RUN docker-php-ext-install \
     simplexml \
     # Internacionalização e formatação de datas/números por locale
     intl \
-    # Driver PDO para PostgreSQL (conexão com o banco de dados)
+    # Driver PDO para PostgreSQL (camada de abstração)
     pdo_pgsql \
+    # Driver nativo pgsql — usado pelo Moodle com dbtype=pgsql (pg_connect).
+    # Sem esta extensão a instalação falha com "postgres extension is not
+    # present in PHP" (o driver nativo NÃO usa PDO).
+    pgsql \
+    # SOAP — exigido pelo Moodle 4.x para web services
+    soap \
     # Processamento de imagens (thumbnails, avatares de usuários)
     gd \
     # Cache de opcodes PHP (melhora performance de produção)
