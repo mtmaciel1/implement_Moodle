@@ -76,7 +76,8 @@ graph TD
 | `aws_security_group` (sg-app, sg-db) | 2 |
 | `aws_vpc_security_group_ingress_rule` | 3 (80, 22, 5432) |
 | `aws_vpc_security_group_egress_rule` | 1 (sg-app all) |
-| **Total** | **17** |
+| `terraform_data` (subnet_az_consistency, precondition 8.6) | 1 |
+| **Total** | **20** |
 
 > A rota `0.0.0.0/0` é declarada como `aws_route` separado (não inline na route table) para facilitar inspeção no plano e satisfazer o critério "exatamente uma rota" de forma verificável. Se preferido, pode ser bloco `route` inline; a decisão e o trade-off estão em Trade-offs.
 
@@ -258,7 +259,7 @@ PBT não se aplica (IaC declarativo, sem função pura do módulo). Estratégia 
    - `terraform init -backend=false && terraform validate` — saída 0, sem variáveis obrigatórias sem valor em modo non-interactive quando `ssh_allowed_cidr` é suprida via `-var` de teste.
 
 3. **Plano (manual, com credenciais do Lab)**
-   - `terraform plan -var="ssh_allowed_cidr=<ip>/32"` — plano com 17 to add, 0 change, 0 destroy; inspeção de: 1 VPC, 2+2 subnets nas AZs corretas, 1 IGW, rota `0.0.0.0/0` apenas na RT pública, regras de SG conforme tabela acima.
+   - `terraform plan -var="ssh_allowed_cidr=<ip>/32"` — plano com 20 to add, 0 change, 0 destroy; inspeção de: 1 VPC, 2+2 subnets nas AZs corretas, 1 IGW, rota `0.0.0.0/0` apenas na RT pública, regras de SG conforme tabela acima.
    - `terraform plan` **sem** `ssh_allowed_cidr` — deve interromper pedindo o valor (Requisito 8.4).
    - `terraform plan -var="ssh_allowed_cidr=300.1.2.3/33"` — deve falhar na validação (Requisito 4.2).
    - `terraform plan -var="ssh_allowed_cidr=0.0.0.0/0"` — deve falhar na validação, rejeitando o CIDR aberto (Requisito 4.4).

@@ -1,0 +1,195 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Criar `terraform/versions.tf` com provider e versões": [
+      {
+        "executionId": "6c8e2b6b-d4ce-427d-8d60-83f83b49a638",
+        "chatSessionId": "sess_99461345-9a0a-47f2-bb8e-00b68bf07e9e",
+        "timestamp": 1796908062693
+      },
+      {
+        "executionId": "6c8e2b6b-d4ce-427d-8d60-83f83b49a638",
+        "chatSessionId": "sess_99461345-9a0a-47f2-bb8e-00b68bf07e9e",
+        "timestamp": 1796908267235
+      }
+    ],
+    "1.2 Criar `terraform/main.tf` raiz instanciando o módulo networking": [
+      {
+        "executionId": "583c54b0-c9e8-46e8-a039-7bb458f492e0",
+        "chatSessionId": "sess_edb7429d-d362-4036-9fb4-05377f2664ec",
+        "timestamp": 1796908342921
+      },
+      {
+        "executionId": "583c54b0-c9e8-46e8-a039-7bb458f492e0",
+        "chatSessionId": "sess_edb7429d-d362-4036-9fb4-05377f2664ec",
+        "timestamp": 1796908501517
+      }
+    ],
+    "1. Estrutura raiz do Terraform": [
+      {
+        "executionId": "583c54b0-c9e8-46e8-a039-7bb458f492e0",
+        "chatSessionId": "sess_edb7429d-d362-4036-9fb4-05377f2664ec",
+        "timestamp": 1796908501558
+      }
+    ],
+    "2.1 Criar `terraform/modules/networking/variables.tf` com as 6 variáveis e validações": [
+      {
+        "executionId": "da46c6b0-cd0a-48d4-b6e6-3feaf5317283",
+        "chatSessionId": "sess_19c193d3-002f-41ee-bf8f-cb08286f6ac4",
+        "timestamp": 1796908541163
+      },
+      {
+        "executionId": "da46c6b0-cd0a-48d4-b6e6-3feaf5317283",
+        "chatSessionId": "sess_19c193d3-002f-41ee-bf8f-cb08286f6ac4",
+        "timestamp": 1796908585736
+      }
+    ],
+    "2. Módulo Networking — variáveis (`variables.tf`)": [
+      {
+        "executionId": "da46c6b0-cd0a-48d4-b6e6-3feaf5317283",
+        "chatSessionId": "sess_19c193d3-002f-41ee-bf8f-cb08286f6ac4",
+        "timestamp": 1796908585770
+      }
+    ],
+    "3. Módulo Networking — recursos de rede (`main.tf`)": [
+      {
+        "executionId": "ba194881-3045-4e30-842f-2c0dfd11fadb",
+        "chatSessionId": "sess_e79a1667-74b4-4052-b0b4-44c8b617a1ef",
+        "timestamp": 1796908595636
+      },
+      {
+        "executionId": "ba194881-3045-4e30-842f-2c0dfd11fadb",
+        "chatSessionId": "sess_e79a1667-74b4-4052-b0b4-44c8b617a1ef",
+        "timestamp": 1796908750435
+      }
+    ],
+    "3.1 Criar `aws_vpc` e subnets públicas/privadas via `for_each` com `zipmap`": [
+      {
+        "executionId": "ba194881-3045-4e30-842f-2c0dfd11fadb",
+        "chatSessionId": "sess_e79a1667-74b4-4052-b0b4-44c8b617a1ef",
+        "timestamp": 1796908753520
+      }
+    ],
+    "3.2 Criar IGW, route tables, `aws_route` e associações": [
+      {
+        "executionId": "ba194881-3045-4e30-842f-2c0dfd11fadb",
+        "chatSessionId": "sess_e79a1667-74b4-4052-b0b4-44c8b617a1ef",
+        "timestamp": 1796908756999
+      }
+    ],
+    "3.3 Criar `terraform_data` de consistência AZ/CIDR": [
+      {
+        "executionId": "ba194881-3045-4e30-842f-2c0dfd11fadb",
+        "chatSessionId": "sess_e79a1667-74b4-4052-b0b4-44c8b617a1ef",
+        "timestamp": 1796908757024
+      }
+    ],
+    "3.4 Criar `sg-app` e regras standalone": [
+      {
+        "executionId": "ba194881-3045-4e30-842f-2c0dfd11fadb",
+        "chatSessionId": "sess_e79a1667-74b4-4052-b0b4-44c8b617a1ef",
+        "timestamp": 1796908757072
+      }
+    ],
+    "3.5 Criar `sg-db` com ingresso 5432 por referência de SG": [
+      {
+        "executionId": "ba194881-3045-4e30-842f-2c0dfd11fadb",
+        "chatSessionId": "sess_e79a1667-74b4-4052-b0b4-44c8b617a1ef",
+        "timestamp": 1796908757106
+      }
+    ],
+    "3.6 Adicionar comentários `# TODO:` e tags uniformes em `main.tf`": [
+      {
+        "executionId": "ba194881-3045-4e30-842f-2c0dfd11fadb",
+        "chatSessionId": "sess_e79a1667-74b4-4052-b0b4-44c8b617a1ef",
+        "timestamp": 1796908757148
+      }
+    ],
+    "4.1 Criar `terraform/modules/networking/outputs.tf` com os 5 outputs": [
+      {
+        "executionId": "c768a46b-f6b9-4c80-ba0a-f2b472f56046",
+        "chatSessionId": "sess_5ff6c9ac-6703-48ad-9080-81c78cbd5499",
+        "timestamp": 1796908804326
+      },
+      {
+        "executionId": "c768a46b-f6b9-4c80-ba0a-f2b472f56046",
+        "chatSessionId": "sess_5ff6c9ac-6703-48ad-9080-81c78cbd5499",
+        "timestamp": 1796908918245
+      }
+    ],
+    "4. Módulo Networking — outputs (`outputs.tf`)": [
+      {
+        "executionId": "c768a46b-f6b9-4c80-ba0a-f2b472f56046",
+        "chatSessionId": "sess_5ff6c9ac-6703-48ad-9080-81c78cbd5499",
+        "timestamp": 1796908918300
+      }
+    ],
+    "5.1 Rodar suíte pytest estrutural": [
+      {
+        "executionId": "3e8f7272-f954-4ee9-9714-2c62bd46112b",
+        "chatSessionId": "sess_5f3218f2-b3e6-4ec1-af8f-0f58c1b644a9",
+        "timestamp": 1796909394982
+      },
+      {
+        "executionId": "3e8f7272-f954-4ee9-9714-2c62bd46112b",
+        "chatSessionId": "sess_5f3218f2-b3e6-4ec1-af8f-0f58c1b644a9",
+        "timestamp": 1796909522090
+      }
+    ],
+    "5.2 Rodar `terraform fmt`, `init -backend=false` e `validate`": [
+      {
+        "executionId": "3e8f7272-f954-4ee9-9714-2c62bd46112b",
+        "chatSessionId": "sess_5f3218f2-b3e6-4ec1-af8f-0f58c1b644a9",
+        "timestamp": 1796909395023
+      },
+      {
+        "executionId": "3e8f7272-f954-4ee9-9714-2c62bd46112b",
+        "chatSessionId": "sess_5f3218f2-b3e6-4ec1-af8f-0f58c1b644a9",
+        "timestamp": 1796909522129
+      }
+    ],
+    "5.4 Commit semântico": [
+      {
+        "executionId": "3e8f7272-f954-4ee9-9714-2c62bd46112b",
+        "chatSessionId": "sess_5f3218f2-b3e6-4ec1-af8f-0f58c1b644a9",
+        "timestamp": 1796909529519
+      },
+      {
+        "executionId": "3e8f7272-f954-4ee9-9714-2c62bd46112b",
+        "chatSessionId": "sess_5f3218f2-b3e6-4ec1-af8f-0f58c1b644a9",
+        "timestamp": 1796909583714
+      }
+    ],
+    "5.3 Verificar plano com credenciais do Lab (manual)": [
+      {
+        "executionId": "3e8f7272-f954-4ee9-9714-2c62bd46112b",
+        "chatSessionId": "sess_5f3218f2-b3e6-4ec1-af8f-0f58c1b644a9",
+        "timestamp": 1796909996018
+      },
+      {
+        "executionId": "3e8f7272-f954-4ee9-9714-2c62bd46112b",
+        "chatSessionId": "sess_5f3218f2-b3e6-4ec1-af8f-0f58c1b644a9",
+        "timestamp": 1796910226432
+      }
+    ],
+    "5. Verificação e integração": [
+      {
+        "executionId": "3e8f7272-f954-4ee9-9714-2c62bd46112b",
+        "chatSessionId": "sess_5f3218f2-b3e6-4ec1-af8f-0f58c1b644a9",
+        "timestamp": 1796910226481
+      }
+    ],
+    "6. Checkpoint final": [
+      {
+        "executionId": "3e8f7272-f954-4ee9-9714-2c62bd46112b",
+        "chatSessionId": "sess_5f3218f2-b3e6-4ec1-af8f-0f58c1b644a9",
+        "timestamp": 1796910230974
+      },
+      {
+        "executionId": "3e8f7272-f954-4ee9-9714-2c62bd46112b",
+        "chatSessionId": "sess_5f3218f2-b3e6-4ec1-af8f-0f58c1b644a9",
+        "timestamp": 1796910314671
+      }
+    ]
+  }
+}
