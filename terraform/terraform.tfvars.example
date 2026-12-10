@@ -1,0 +1,18 @@
+# Copie este arquivo para terraform.tfvars (nao versionado) e preencha os valores.
+# TODO: preencher com o seu IP publico no formato CIDR /32 (ex.: 203.0.113.10/32).
+# TODO: nunca commite terraform.tfvars, .env nem credenciais reais.
+
+ssh_allowed_cidr = "<seu-ip>/32"
+
+# Opcional (overrides dos defaults do modulo networking):
+# project_name        = "moodle-challenge"
+# vpc_cidr            = "10.0.0.0/16"
+# public_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24"]
+# private_subnet_cidrs = ["10.0.11.0/24", "10.0.12.0/24"]
+# azs                 = ["us-east-1a", "us-east-1b"]
+
+# Credenciais do RDS (sensitive, sem default): preencha SOMENTE no
+# terraform.tfvars local — nunca commite valores reais.
+# TODO: gerar senha forte (ex.: openssl rand -base64 24) e guardar em local seguro.
+db_username = "moodleadmin"
+db_password = "<senha-forte-aqui>"

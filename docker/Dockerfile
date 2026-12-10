@@ -14,6 +14,7 @@ FROM php:8.1-apache
 # Instala as dependências de sistema necessárias para as extensões PHP
 # e ferramentas utilitárias do ambiente de produção
 # -----------------------------------------------------------------------------
+# hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends \
     # pkg-config — necessário para que o configure do PHP encontre as bibliotecas
     pkg-config \
@@ -41,13 +42,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # -----------------------------------------------------------------------------
-# Configura e instala a extensão gd com suporte a JPEG
-# (precisa de configuração prévia ao install para habilitar libjpeg)
-# -----------------------------------------------------------------------------
-RUN docker-php-ext-configure gd --with-jpeg
-
-# -----------------------------------------------------------------------------
-# Instala as extensões PHP obrigatórias para o Moodle 4.x
+# Configura e instala as extensões PHP obrigatórias para o Moodle 4.x
+#
+# A extensão gd requer configuração prévia para habilitar suporte a JPEG.
 #
 # Extensões NÃO instaladas aqui pois já vêm embutidas no PHP:
 #   - iconv   (built-in)
@@ -56,7 +53,8 @@ RUN docker-php-ext-configure gd --with-jpeg
 #   - zlib    (built-in)
 #   - json    (built-in no PHP 8+)
 # -----------------------------------------------------------------------------
-RUN docker-php-ext-install \
+RUN docker-php-ext-configure gd --with-jpeg \
+    && docker-php-ext-install \
     # Codificação multibyte de strings (obrigatório para i18n no Moodle)
     mbstring \
     # Cliente HTTP (utilizado para integração de plugins e notificações)
@@ -67,8 +65,14 @@ RUN docker-php-ext-install \
     simplexml \
     # Internacionalização e formatação de datas/números por locale
     intl \
-    # Driver PDO para PostgreSQL (conexão com o banco de dados)
+    # Driver PDO para PostgreSQL (camada de abstração)
     pdo_pgsql \
+    # Driver nativo pgsql — usado pelo Moodle com dbtype=pgsql (pg_connect).
+    # Sem esta extensão a instalação falha com "postgres extension is not
+    # present in PHP" (o driver nativo NÃO usa PDO).
+    pgsql \
+    # SOAP — exigido pelo Moodle 4.x para web services
+    soap \
     # Processamento de imagens (thumbnails, avatares de usuários)
     gd \
     # Cache de opcodes PHP (melhora performance de produção)
@@ -118,30 +122,19 @@ RUN curl -fsSL \
     "https://download.moodle.org/download.php/direct/stable401/moodle-latest-401.tgz" \
     -o /tmp/moodle.tgz \
     && tar -xzf /tmp/moodle.tgz -C /tmp \
-    && cp -r /tmp/moodle/. /var/www/html/ \
+    && cp -a /tmp/moodle/. /var/www/html/ \
     && rm -rf /tmp/moodle.tgz /tmp/moodle \
     && chown -R www-data:www-data /var/www/html
 
 # -----------------------------------------------------------------------------
-# Cria o diretório moodledata fora do DocumentRoot (exigido pelo Moodle)
-# e ajusta permissões para o usuário do Apache
+# Cria o diretório moodledata, ajusta permissões, cria symlink e habilita
+# o módulo Apache rewrite (obrigatório para URLs limpas do Moodle)
 # -----------------------------------------------------------------------------
 RUN mkdir -p /var/moodledata \
     && chown -R www-data:www-data /var/moodledata \
-    && chmod 0770 /var/moodledata
-
-# -----------------------------------------------------------------------------
-# Cria symlink /var/www/moodledata -> /var/moodledata para que o instalador
-# web do Moodle encontre o diretório no caminho padrão sem precisar de
-# permissões de escrita em /var/www
-# -----------------------------------------------------------------------------
-RUN ln -s /var/moodledata /var/www/moodledata
-
-# -----------------------------------------------------------------------------
-# Habilita os módulos Apache necessários para o Moodle
-# (rewrite é obrigatório para URLs limpas)
-# -----------------------------------------------------------------------------
-RUN a2enmod rewrite
+    && chmod 0770 /var/moodledata \
+    && ln -s /var/moodledata /var/www/moodledata \
+    && a2enmod rewrite
 
 # -----------------------------------------------------------------------------
 # Copia o arquivo de configuração do VirtualHost customizado para o Apache

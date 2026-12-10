@@ -46,7 +46,11 @@ web_modules/
 
 # TypeScript cache
 *.tsbuildinfo
-.kiro/
+
+# Kiro — ignorar tudo exceto specs/ e steering/ (entregáveis versionados)
+.kiro/*
+!.kiro/specs/
+!.kiro/steering/
 
 # Optional npm cache directory
 .npm
@@ -71,10 +75,19 @@ web_modules/
 .env.*
 !.env.example
 
+# Terraform — diretórios de plugins/módulos
+.terraform/
+
 # Terraform — arquivos sensíveis e de estado
 *.tfvars
+!*.tfvars.example
+*.tfstate
 terraform.tfstate
+*.tfstate.backup
 terraform.tfstate.backup
+tfplan
+crash.log
+crash.*.log
 
 # Credenciais e chaves privadas
 *.pem
