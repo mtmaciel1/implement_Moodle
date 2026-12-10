@@ -141,6 +141,10 @@ O desenvolvimento usou três recursos do Kiro:
 
 ![pytest -v](docs/img/09-pytest-verbose.png)
 
+### terraform fmt e validate
+
+![terraform fmt e validate](docs/img/11-terraform-validate.png)
+
 ### GitHub Actions — terraform plan comentado no PR
 
 ![Terraform plan no PR](docs/img/10-github-actions-plan-pr.png)
