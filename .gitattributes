@@ -1,0 +1,3 @@
+# Força final de linha LF em scripts shell: são executados no Linux (EC2 /
+# cloud-init) e o CRLF do Windows quebra o interpretador (shebang inválido).
+*.sh text eol=lf

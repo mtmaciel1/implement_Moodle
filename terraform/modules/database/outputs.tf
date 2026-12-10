@@ -16,6 +16,11 @@ output "db_port" {
   value       = aws_db_instance.moodle.port
 }
 
+output "db_name" {
+  description = "Nome do banco de dados inicial criado no RDS (usado pelo Moodle)."
+  value       = var.db_name
+}
+
 output "db_instance_identifier" {
   description = "Identificador da instância RDS (moodle-challenge-db)."
   value       = aws_db_instance.moodle.identifier

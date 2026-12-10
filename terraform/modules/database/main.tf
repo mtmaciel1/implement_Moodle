@@ -13,7 +13,7 @@ resource "aws_db_subnet_group" "this" {
   tags = {
     Name        = "${var.project_name}-db-subnet-group"
     Environment = var.environment
-    ManagedBy    = "terraform"
+    ManagedBy   = "terraform"
   }
 }
 
@@ -40,11 +40,11 @@ resource "aws_db_instance" "moodle" {
   db_subnet_group_name   = aws_db_subnet_group.this.name
   vpc_security_group_ids = [var.db_security_group_id]
 
-  multi_az               = false
-  skip_final_snapshot    = true
-  deletion_protection    = false
-  copy_tags_to_snapshot  = true
-  apply_immediately      = true
+  multi_az              = false
+  skip_final_snapshot   = true
+  deletion_protection   = false
+  copy_tags_to_snapshot = true
+  apply_immediately     = true
 
   # TODO: habilitar performance_insights e backups se o orçamento permitir.
   backup_retention_period = 0
@@ -52,6 +52,6 @@ resource "aws_db_instance" "moodle" {
   tags = {
     Name        = "${var.project_name}-rds"
     Environment = var.environment
-    ManagedBy    = "terraform"
+    ManagedBy   = "terraform"
   }
 }
