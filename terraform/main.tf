@@ -15,7 +15,38 @@ module "networking" {
   ssh_allowed_cidr = var.ssh_allowed_cidr
 }
 
+module "database" {
+  source = "./modules/database"
+
+  project_name = "moodle-challenge"
+
+  # Subnets privadas e SG do banco produzidos pelo módulo networking.
+  private_subnet_ids   = module.networking.private_subnet_ids
+  db_security_group_id = module.networking.db_security_group_id
+
+  # Credenciais sensitive, sem default: vêm do terraform.tfvars local.
+  db_username = var.db_username
+  db_password = var.db_password
+}
+
 variable "ssh_allowed_cidr" {
   description = "CIDR de origem permitido para SSH (ex.: <seu-ip>/32). Fornecido via terraform.tfvars, nunca versionado."
   type        = string
+}
+
+variable "db_username" {
+  description = "Usuário master do RDS PostgreSQL. Sensitive, sem default: via terraform.tfvars local."
+  type        = string
+  sensitive   = true
+}
+
+variable "db_password" {
+  description = "Senha master do RDS PostgreSQL. Sensitive, sem default: via terraform.tfvars local."
+  type        = string
+  sensitive   = true
+}
+
+output "db_endpoint" {
+  description = "Endpoint (host:porta) do RDS PostgreSQL do Moodle."
+  value       = module.database.db_endpoint
 }
